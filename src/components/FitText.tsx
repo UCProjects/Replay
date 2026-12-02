@@ -28,7 +28,7 @@ export const FitText = forwardRef<HTMLElement, FitTextProps>(({
 
   useLayoutEffect(() => {
     const el = ourRef.current;
-    if (!el) return;
+    if (!el) return undefined;
     const resize = () => resizeText(el, {
       both,
       height,
@@ -38,6 +38,11 @@ export const FitText = forwardRef<HTMLElement, FitTextProps>(({
     if (!resize()) {
       setTimeout(resize, 10);
     }
+    const cleanup = new AbortController();
+    document.fonts.ready.then(() => {
+      if (!cleanup.signal.aborted) resize();
+    });
+    return () => cleanup.abort();
   }, [
     both,
     height,
