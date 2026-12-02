@@ -1,4 +1,5 @@
 import { defineConfig } from 'vite';
+import Fs from 'fs';
 import Https from 'https';
 import Path from 'path';
 import react from '@vitejs/plugin-react';
@@ -58,7 +59,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      '~': Path.resolve(__dirname, './src'),
+      '~': Fs.realpathSync.native(Path.resolve(__dirname, './src')),
     },
   },
 });
