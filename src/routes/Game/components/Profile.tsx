@@ -197,14 +197,18 @@ export default function Profile({
       <Flex
         className="playerHealth"
       >
-        <progress
+        <div
           className="hpBar"
           data-dodge={dodge}
           data-health={health}
           data-lives={lives}
-          max={maxHealth}
-          value={health}
-        />
+          data-max={maxHealth}
+        >
+          <progress
+            max={maxHealth}
+            value={health}
+          />
+        </div>
       </Flex>
       <Flex
         alignItems="center"

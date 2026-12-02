@@ -5,17 +5,23 @@
 .hpBar {
   font-size: 16px;
   line-height: normal;
-  background: rgb(255, 0, 0);
   color: rgb(255, 255, 0);
   width: 80px;
   height: 18px;
-  border: none;
-  -webkit-appearance: none;
-  appearance: none;
   position: absolute;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
+}
+
+.hpBar > progress {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: rgb(255, 0, 0);
+  border: none;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 /* HP layers: #6d9ef8 -> Orange -> Yellow -> Red */
@@ -34,65 +40,65 @@
 }
 
 .hpBar::before {
-  content: attr(data-health) '/' attr(max);
+  content: attr(data-health) '/' attr(data-max);
   position: absolute;
+  top: -1px;
+  left: 50%;
   transform: translateX(-50%);
+  white-space: nowrap;
   color: rgb(0, 0, 0);
   text-shadow: none;
-  margin-top: -1px;
+  z-index: 1;
 }
 
-.user-targeted .hpBar {
-  border: 2px solid rgb(206, 6, 233);
-}
-.user-targeted .hpBar::before {
-  margin-top: -3px;
+.user-targeted .hpBar > progress {
+  outline: 2px solid rgb(206, 6, 233);
 }
 
-.hpBar::-webkit-progress-bar {
+.hpBar > progress::-webkit-progress-bar {
   background: rgb(255, 0, 0);
 }
 
-.hpBar::-webkit-progress-value {
+.hpBar > progress::-webkit-progress-value {
   background: rgb(255, 255, 0);
 }
 
-.hpBar::-moz-progress-bar {
+.hpBar > progress::-moz-progress-bar {
   background: rgb(255, 255, 0);
 }
 
 .hpBar[data-lives="1"] {
-  background: rgb(255, 255, 0);
   color: rgb(255, 165, 0);
 }
 
-.hpBar[data-lives="1"]::-webkit-progress-bar {
+.hpBar[data-lives="1"] > progress,
+.hpBar[data-lives="1"] > progress::-webkit-progress-bar {
   background: rgb(255, 255, 0);
 }
 
-.hpBar[data-lives="1"]::-webkit-progress-value {
+.hpBar[data-lives="1"] > progress::-webkit-progress-value {
   background: rgb(255, 165, 0);
 }
 
-.hpBar[data-lives="1"]::-moz-progress-bar {
+.hpBar[data-lives="1"] > progress::-moz-progress-bar {
   background: rgb(255, 165, 0);
 }
 
 /* Extra lives are not currently possible */
 .hpBar[data-lives="2"] {
-  background: rgb(255, 165, 0);
   color: rgb(109, 158, 248);
 }
 
-.hpBar[data-lives="2"]::-webkit-progress-bar {
+.hpBar[data-lives="2"] > progress,
+.hpBar[data-lives="2"] > progress::-webkit-progress-bar {
   background: rgb(255, 165, 0);
 }
 
-.hpBar[data-lives="2"]::-webkit-progress-value {
+.hpBar[data-lives="2"] > progress::-webkit-progress-value {
   background: rgb(109, 158, 248);
 }
 
-.hpBar[data-lives="2"]::-moz-progress-bar {
+.hpBar[data-lives="2"] > progress::-moz-progress-bar {
   background: rgb(109, 158, 248);
 }
 
