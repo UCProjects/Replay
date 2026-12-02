@@ -9,7 +9,18 @@ export type SearchQuery = {
   soul: 'ANY' | Soul;
 };
 
-export const STORY_FIGHTS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 10000] as const;
+export const STORY_FIGHTS = [
+  1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 10000, 10001, 10002,
+] as const;
+
+const FIGHT_LABELS: Partial<Record<typeof STORY_FIGHTS[number], string>> = {
+  10001: 'rk-side-a',
+  10002: 'rk-side-b',
+};
+
+export function fightLabelKey(fight: typeof STORY_FIGHTS[number]): string {
+  return FIGHT_LABELS[fight] ?? `story-fight-${fight}-name`;
+}
 
 export const EMPTY_QUERY: SearchQuery = {
   fight: '',

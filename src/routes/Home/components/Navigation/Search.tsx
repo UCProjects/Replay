@@ -12,6 +12,7 @@ import { MODE, GameMode } from '~/types/game';
 import { SOUL, Soul } from '~/types/soul';
 import {
   EMPTY_QUERY,
+  fightLabelKey,
   MAX_NAME_LENGTH,
   SearchQuery,
   STORY_FIGHTS,
@@ -105,7 +106,7 @@ export default function Search({
           <option value="">Any fight</option>
           {STORY_FIGHTS.map((fight) => (
             <option key={fight} value={fight}>
-              {t(`story-fight-${fight}-name`, { fallback: `Fight ${fight}` })}
+              {t(fightLabelKey(fight), { fallback: `Fight ${fight}` })}
             </option>
           ))}
         </select>
