@@ -9,7 +9,6 @@ import { Tribes } from './Tribes';
 import { Footer } from './Footer';
 import './card.css';
 
-// TODO: Resizable component for name/description
 export function Card({
   data,
   full = false,
